@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana Margarita Baltodano</title>
+<meta name="description" content="Ana Margarita Baltodano, Nicaraguan fashion stylist and producer based in Madrid. Portfolio of editorial, commercial and still-life styling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE   occasion: a stylist's portfolio, hushed and editorial, the photos lead
+   IDEA    a lookbook of prints clipped together with binder rings on paper (Ana's home reference)
+   PICTURE the ring-bound chain of her three cover shots, filling the home screen
+   COLOUR  paper #f2ece3, ink #1d1716, oxblood #6d1424 as the pop of colour, blush #f0c6cc on oxblood
+   TYPE    Instrument Serif (condensed display), Pinyon Script (handwritten names), DM Mono (labels, text)
+   LAYOUT  home: mono corners around a centred chain, stacked vertically on a phone; inner pages: giant title, staggered gallery */
+:root{color-scheme:light;--paper:#f2ece3;--ink:#1d1716;--soft:#6c605b;--line:rgba(29,23,22,.18);--ox:#6d1424;--ox2:#4f0d19;--blush:#f0c6cc;--cream:#f6ebe4;--print:#fbf9f5;--disp:"Instrument Serif","Didot","Bodoni 72",Georgia,serif;--script:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;--mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;--gut:max(4vw,16px);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .09 0 0 0 0 .08 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--shadow:0 1px 1px rgba(45,25,20,.08),0 14px 26px -16px rgba(45,25,20,.5)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--grain),var(--paper);color:var(--ink);font:15px/1.6 var(--mono);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
+body.ox a:focus-visible{outline-color:var(--blush)}
+.lab{font:500 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+/* header */
+.top{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:clamp(18px,3vw,36px) var(--gut)}
+.who{display:grid;color:inherit;text-decoration:none}
+.who span{font-weight:400;color:var(--soft)}
+.top nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px clamp(18px,3vw,44px)}
+.top nav a{color:inherit;text-decoration:none;padding:4px 0}
+.top nav a:hover,.top nav a.on{color:var(--ox)}
+body.ox .top{color:var(--cream)}
+body.ox .who span{color:var(--blush)}
+body.ox .top nav a:hover,body.ox .top nav a.on{color:var(--blush)}
+/* views */
+.view{display:none}
+.view.on{display:block;animation:fade .5s ease both}
+@keyframes fade{from{opacity:0}}
+/* home: ring-bound prints */
+.home.on{display:grid;place-items:center;min-height:100svh;padding:130px var(--gut) 100px;position:relative}
+.corner{position:absolute;bottom:clamp(18px,3vw,36px)}
+.bl{left:var(--gut)}
+.br{right:var(--gut)}
+.chain{display:flex;align-items:stretch;justify-content:center}
+.print{position:relative;display:block;background:var(--print);padding:10px 10px 0;box-shadow:var(--shadow);transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.7,.2,1);color:inherit;text-decoration:none}
+.print img{display:block;height:min(48vh,27vw,480px);width:auto;max-width:none}
+.print:hover,.print:focus-visible{transform:rotate(0deg) translateY(-6px)}
+.tag{display:block;height:52px;padding:4px 4px 0;font:clamp(19px,2.1vw,31px)/48px var(--script);color:var(--ox);white-space:nowrap;overflow:hidden}
+.hole{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--paper);box-shadow:inset 1px 1px 2px rgba(0,0,0,.45)}
+.ha{left:3px}
+.hb{right:3px}
+.p1{top:calc(28% - 4px)}
+.p2{top:calc(68% - 4px)}
+.join{position:relative;flex:0 0 20px;z-index:2;pointer-events:none}
+.ring{position:absolute;left:50%;width:46px;height:18px;margin-left:-23px}
+.ring.p1{top:calc(28% - 9px)}
+.ring.p2{top:calc(68% - 9px)}
+.ring svg{display:block;width:100%;height:100%;overflow:visible}
+/* work */
+.mq{background:var(--grain),var(--ox);color:var(--cream);padding:clamp(108px,12vw,150px) 0 clamp(14px,2vw,26px);overflow:hidden}
+.track{display:flex;width:max-content;animation:slide 42s linear infinite}
+.mq:hover .track{animation-play-state:paused}
+.track a{font:clamp(84px,14vw,230px)/.9 var(--disp);text-transform:uppercase;letter-spacing:-.01em;color:inherit;text-decoration:none;white-space:nowrap;padding-right:.22em}
+.track a:hover{color:var(--blush)}
+.track b{display:inline-block;width:.15em;height:.15em;margin-right:.32em;border-radius:50%;background:var(--blush);vertical-align:.28em}
+@keyframes slide{to{transform:translateX(-50%)}}
+.sub{display:flex;justify-content:space-between;gap:16px;padding:26px var(--gut) 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);padding:clamp(22px,3vw,40px) var(--gut) clamp(56px,7vw,100px)}
+.card{display:block;background:var(--print);padding:10px 10px 0;box-shadow:var(--shadow);color:inherit;text-decoration:none;transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.card:hover,.card:focus-visible{transform:rotate(0deg) translateY(-6px)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.card .tag{font-size:clamp(22px,2.3vw,34px)}
+.card .k{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;padding:0 4px 12px;color:var(--soft)}
+.card .k span{white-space:nowrap}
+/* project */
+.phead{padding:clamp(120px,13vw,170px) var(--gut) clamp(22px,3vw,40px)}
+.kick{margin:0 0 .1em;font:clamp(28px,3.2vw,44px)/1.1 var(--script);color:var(--ox)}
+.giant{margin:0;font:400 clamp(64px,11vw,200px)/.86 var(--disp);text-transform:uppercase;letter-spacing:-.015em;color:var(--ox);text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:24px;color:var(--soft)}
+.meta a{color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:clamp(40px,6vw,96px);align-items:start;padding:clamp(16px,3vw,40px) var(--gut) clamp(56px,8vw,110px)}
+.ph{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.ph img{display:block;width:100%;height:auto;box-shadow:0 18px 30px -24px rgba(45,25,20,.6)}
+.cred{max-width:920px;margin:0 auto;padding:0 var(--gut) clamp(44px,6vw,80px);text-align:center;font:14px/1.8 var(--mono)}
+.cred b{font-weight:500;color:var(--ox);text-transform:uppercase;letter-spacing:.05em;margin:0 .45em 0 1.2em}
+.cred b:first-child{margin-left:0}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 var(--gut);border-top:1px solid var(--line)}
+.pn a{padding:26px 0 34px;color:var(--ink);text-decoration:none}
+.pn a+a{text-align:right}
+.pn small{display:block;margin-bottom:6px;color:var(--soft)}
+.pn span{font:clamp(32px,4.6vw,64px)/1 var(--disp);text-transform:uppercase}
+.pn a:hover span{color:var(--ox)}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:20;display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center;padding:56px 0 28px;background:var(--grain),rgba(242,236,227,.98)}
+.lb[hidden]{display:none}
+.lb figure{margin:0;display:grid;justify-items:center;gap:14px}
+.lb img{display:block;max-width:100%;max-height:calc(100svh - 150px);width:auto;height:auto;padding:10px;background:var(--print);box-shadow:var(--shadow)}
+.lb figcaption{color:var(--soft)}
+.btn{display:grid;place-items:center;width:44px;height:44px;margin:auto;border-radius:50%;border:1px solid var(--line);background:var(--print);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ox);border-color:var(--ox);color:var(--cream)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.lbx{position:absolute;top:14px;right:14px;margin:0}
+/* about */
+.oxf{background:var(--grain),var(--ox);color:var(--cream);padding:clamp(120px,13vw,170px) var(--gut) 0;overflow:hidden}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center;max-width:1320px;margin:0 auto}
+.aprint{position:relative;margin:0;background:var(--print);padding:12px 12px 0;box-shadow:0 20px 40px -22px rgba(0,0,0,.7);transform:rotate(-2.2deg)}
+.aprint img{display:block;width:100%;height:auto}
+.tape{position:absolute;top:-15px;left:50%;width:120px;height:30px;margin-left:-60px;background:rgba(240,198,204,.88);transform:rotate(3deg)}
+.hello{margin:0 0 .15em;font:clamp(36px,4.2vw,56px)/1.1 var(--script);color:var(--blush)}
+.about .giant{color:var(--cream);font-size:clamp(58px,8vw,150px)}
+.bio{max-width:58ch;margin:30px 0 0;font:16px/1.75 var(--mono)}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 26px;margin:30px 0 0}
+.facts dt{color:var(--blush)}
+.facts dd{margin:0;font:15px/1.4 var(--mono)}
+.facts a{color:inherit}
+.facts a:hover{color:var(--blush)}
+.note{margin:22px 0 0;font:13px/1.5 var(--mono);opacity:.72}
+.crop{margin:clamp(56px,8vw,120px) calc(-1 * var(--gut)) 0;font:clamp(90px,17vw,300px)/.74 var(--disp);text-transform:uppercase;white-space:nowrap;color:var(--blush);overflow:hidden}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:end;max-width:1400px;margin:0 auto;padding:clamp(120px,13vw,170px) var(--gut) clamp(48px,7vw,96px)}
+.avail{max-width:30ch;margin:22px 0 0;font:italic clamp(23px,2.5vw,34px)/1.25 var(--disp)}
+.links{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}
+.links li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.links span{color:var(--soft)}
+.links a{font:15px var(--mono);color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.links a:hover{color:var(--ox)}
+.based{max-width:52ch;margin:16px 0 0;font:15px/1.7 var(--mono);color:var(--soft)}
+.form{background:var(--print);padding:clamp(22px,3vw,34px);box-shadow:var(--shadow);transform:rotate(.6deg)}
+.form h2{margin:0 0 18px;font:clamp(30px,3vw,40px)/1 var(--script);color:var(--ox)}
+.form label{display:block;margin:0 0 6px}
+.form input,.form textarea{display:block;width:100%;margin:0 0 16px;padding:12px;border:1px solid rgba(29,23,22,.28);border-radius:0;background:#fff;color:var(--ink);font:16px/1.4 var(--mono)}
+.form textarea{min-height:130px;resize:vertical}
+.send{min-height:44px;padding:0 24px;border:0;background:var(--ox);color:var(--cream);cursor:pointer}
+.send:hover{background:var(--ox2)}
+.status{min-height:1.5em;margin:12px 0 0;font:13px/1.5 var(--mono);color:var(--ox)}
+/* footer */
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;padding:22px var(--gut) 28px}
+.foot button{padding:8px 0;border:0;background:none;color:inherit;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.foot button:hover{color:var(--ox)}
+body.v-home .foot{display:none}
+body.oxfoot .foot{background:var(--grain),var(--ox);color:var(--cream)}
+body.oxfoot .foot button:hover{color:var(--blush)}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+.gal{grid-template-columns:minmax(0,1fr);row-gap:26px}
+.gal .ph{grid-column:auto!important;margin-top:0!important;width:86%}
+.gal .ph:nth-child(even){margin-left:auto}
+.gal .ph.land{width:100%}
+.about,.contact{grid-template-columns:minmax(0,1fr)}
+.aprint{max-width:340px;margin:0 auto 0 4px}
+.contact{align-items:start}
+}
+@media (max-width:600px){
+.home.on{place-items:start center;padding:150px var(--gut) 96px}
+.chain{flex-direction:column;align-items:center}
+.print img{width:min(64vw,300px);height:auto}
+.join{flex:0 0 18px;width:calc(min(64vw,300px) + 20px)}
+.ring.p1,.ring.p2{top:50%;margin:-9px 0 0 -23px;transform:rotate(90deg)}
+.ring.p1{left:30%}
+.ring.p2{left:70%}
+.hole.p1{left:calc(30% - 4px)}
+.hole.p2{left:calc(70% - 4px)}
+.hole.ha{top:3px;right:auto;bottom:auto}
+.hole.hb{top:auto;bottom:3px;right:auto}
+.tag{font-size:26px}
+.top{flex-direction:column;gap:14px}
+.phead,.oxf,.contact{padding-top:168px}
+.mq{padding-top:150px}
+.pn{grid-template-columns:minmax(0,1fr);gap:0}
+.pn a+a{border-top:1px solid var(--line)}
+.top nav{justify-content:flex-start}
+.lb{grid-template-columns:minmax(0,1fr);padding:60px 12px 84px}
+.lbp,.lbn{position:absolute;bottom:20px;margin:0}
+.lbp{left:calc(50% - 56px)}
+.lbn{left:calc(50% + 12px)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.view.on{animation:none}.print,.card{transition:none}}
+</style>
+</head>
+<body class="v-home">
+<header class="top lab">
+  <a class="who" href="#home" aria-label="Ana Margarita Baltodano, home"><b>Ana Margarita Baltodano</b><span>Fashion stylist &amp; producer</span><span>Based in Madrid</span></a>
+  <nav aria-label="Main"><a href="#work" data-v="work">Work</a><a href="#about" data-v="about">About</a><a href="#contact" data-v="contact">Contact</a></nav>
+</header>
+
+<main>
+  <section class="view home on" data-v="home" aria-label="Home">
+    <div class="chain" id="chain"></div>
+    <div class="corner bl lab">Portfolio / Styling</div>
+    <div class="corner br lab">2026</div>
+  </section>
+
+  <section class="view" data-v="work" aria-labelledby="workTitle">
+    <h1 id="workTitle" style="position:absolute;left:-9999px">Work</h1>
+    <div class="mq" aria-hidden="true"><div class="track" id="track"></div></div>
+    <div class="sub lab"><span>Selected work</span><span id="count"></span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="view" data-v="proj" aria-labelledby="pTitle">
+    <div class="phead">
+      <p class="kick">Styled by Ana</p>
+      <h1 class="giant" id="pTitle"></h1>
+      <div class="meta lab"><span id="pKind"></span><span id="pCount"></span><a href="#work">All work</a></div>
+    </div>
+    <div class="gal" id="gal"></div>
+    <p class="cred" id="cred"></p>
+    <nav class="pn lab" id="pn" aria-label="More projects"></nav>
+  </section>
+
+  <section class="view oxf" data-v="about" aria-labelledby="aTitle">
+    <div class="about">
+      <figure class="aprint"><span class="tape"></span><img src="images/pinko/pinko-02-900.jpg" srcset="images/pinko/pinko-02-900.jpg 900w, images/pinko/pinko-02-1800.jpg 1800w" sizes="(max-width:760px) 340px, 40vw" width="900" height="1350" alt="Full look from the Pinko shoot styled by Ana"><span class="tag">Pinko</span></figure>
+      <div>
+        <p class="hello">About me</p>
+        <h1 class="giant" id="aTitle">Ana Margarita Baltodano</h1>
+        <p class="bio">I'm Ana Margarita Baltodano, a Nicaraguan fashion stylist and producer trained at Vogue College of Fashion in Madrid, with a background in Marketing and International Business. My work combines aesthetic sensibility, creative vision and visual storytelling. I approach fashion as a language of expression, creating images that reflect individuality, sophistication and a contemporary point of view.</p>
+        <dl class="facts">
+          <dt class="lab">Focus</dt><dd>Fashion styling, editorial and commercial projects, fashion production</dd>
+          <dt class="lab">Trained</dt><dd>Vogue College of Fashion, Madrid</dd>
+          <dt class="lab">Background</dt><dd>Marketing and International Business</dd>
+          <dt class="lab">Based</dt><dd>Madrid, Spain</dd>
+          <dt class="lab">Work</dt><dd id="aWork"></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="crop" aria-hidden="true">Styling Editorial Production Commercial</div>
+  </section>
+
+  <section class="view" data-v="contact" aria-labelledby="cTitle">
+    <div class="contact">
+      <div>
+        <h1 class="giant" id="cTitle">Contact</h1>
+        <p class="avail">Available for fashion styling, editorial and commercial projects, fashion production and creative collaborations.</p>
+        <p class="based">Based in Madrid, Spain, and open to international opportunities. For inquiries and collaborations, please get in touch.</p>
+        <ul class="links">
+          <li><span class="lab">Email</span><a href="mailto:anabalto01@gmail.com">anabalto01@gmail.com</a></li>
+          <li><span class="lab">Phone</span><a href="tel:+13058152574">+1 (305) 815-2574</a></li>
+        </ul>
+      </div>
+      <form class="form" id="cf" novalidate>
+        <h2>Write to Ana</h2>
+        <label class="lab" for="fName">Name</label><input id="fName" name="name" autocomplete="name" required>
+        <label class="lab" for="fMail">Email</label><input id="fMail" name="email" type="email" autocomplete="email" required>
+        <label class="lab" for="fMsg">Message</label><textarea id="fMsg" name="message" required></textarea>
+        <button class="send lab" type="submit">Send message</button>
+        <p class="status" id="fStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot lab">
+  <span>Portfolio / Styling</span>
+  <span>&copy; 2026 Ana Margarita Baltodano</span>
+  <button type="button" id="toTop">Back to top &uarr;</button>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="btn lbx" id="lbX" type="button" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  <button class="btn lbp" id="lbP" type="button" aria-label="Previous photo"><svg viewBox="0 0 16 16"><path d="M10.5 2.5L5 8l5.5 5.5"/></svg></button>
+  <figure><img id="lbI" alt=""><figcaption class="lab" id="lbC"></figcaption></figure>
+  <button class="btn lbn" id="lbN" type="button" aria-label="Next photo"><svg viewBox="0 0 16 16"><path d="M5.5 2.5L11 8l-5.5 5.5"/></svg></button>
+</div>
+
+<script>
+{
+  // Projects: id, name, kind, photos [file number, width, height] in display order, credits
+  const ME = 'Ana Margarita Baltodano';
+  const P = [
+    {id:'pinko', name:'Pinko', kind:'Editorial', imgs:[[1,4257,6386],[2,4168,6251],[4,6305,4203],[3,3849,5773],[5,4168,6252],[6,4348,6523]], cred:[['Styling',ME],['Brand','Pinko']]},
+    {id:'aquazzura', name:'Aquazzura', kind:'Still life', imgs:[[1,1371,1920],[2,1280,1920]], cred:[['Styling',ME],['Brand','Aquazzura']]},
+    {id:'pedro-del-hierro', name:'Pedro del Hierro', kind:'E-commerce', imgs:[[1,2333,3500],[2,2333,3500],[3,2333,3500],[4,2333,3500]], cred:[['Styling',ME],['Brand','Pedro del Hierro']]},
+    {id:'urban-cowboy', name:'Urban Cowboy', kind:'E-commerce', imgs:[[1,2333,3500],[2,2333,3500]], cred:[['Styling',ME],['Story','Urban Cowboy']]}
+  ];
+  const HOME = [['pinko',-1.4],['aquazzura',1.1],['urban-cowboy',-0.9]];
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const src = (id, n, size) => `images/${id}/${id}-${String(n).padStart(2,'0')}-${size}.jpg`;
+  const set = (id, n) => `${src(id,n,900)} 900w, ${src(id,n,1800)} 1800w`;
+  const byId = id => P.find(p => p.id === id);
+  const RING = '<svg viewBox="0 0 46 18" aria-hidden="true"><defs><linearGradient id="RG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".45" stop-color="#8d8a86"/><stop offset=".7" stop-color="#d9d7d3"/><stop offset="1" stop-color="#5f5b57"/></linearGradient></defs><ellipse cx="23" cy="9" rx="19.5" ry="6" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="3.2" transform="translate(.6 1.4)"/><ellipse cx="23" cy="9" rx="19.5" ry="6" fill="none" stroke="url(#RG)" stroke-width="2.6"/><path d="M8 5.6c4-2 10-2.8 15-2.8" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".9" stroke-linecap="round"/></svg>';
+
+  // Home: chain of prints joined by binder rings
+  $('#chain').innerHTML = HOME.map(([id, r], i) => {
+    const p = byId(id), im = p.imgs[0], last = i === HOME.length - 1;
+    const holes = (i ? '<i class="hole ha p1"></i><i class="hole ha p2"></i>' : '') + (last ? '' : '<i class="hole hb p1"></i><i class="hole hb p2"></i>');
+    const print = `<a class="print" href="#${p.id}" style="--r:${r}deg" aria-label="${esc(p.name)} shoot">${holes}<img src="${src(p.id,im[0],900)}" srcset="${set(p.id,im[0])}" sizes="(max-width:600px) 64vw, 27vw" width="${im[1]}" height="${im[2]}" alt="${esc(p.name)} shoot styled by Ana"><span class="tag">${esc(p.name)}</span></a>`;
+    return print + (last ? '' : `<span class="join"><i class="ring p1">${RING}</i><i class="ring p2">${RING}</i></span>`);
+  }).join('');
+
+  // Work: marquee + cards
+  const names = P.map(p => `<a href="#${p.id}" tabindex="-1">${esc(p.name)}</a><b></b>`).join('');
+  $('#track').innerHTML = names + names;
+  $('#count').textContent = P.length + ' projects';
+  const tilt = [-1, .8, -.6, 1.1];
+  $('#grid').innerHTML = P.map((p, i) => {
+    const im = p.imgs[0];
+    return `<a class="card" href="#${p.id}" style="--r:${tilt[i % 4]}deg"><img src="${src(p.id,im[0],900)}" srcset="${set(p.id,im[0])}" sizes="(max-width:900px) 46vw, 23vw" width="${im[1]}" height="${im[2]}" alt="${esc(p.name)} shoot cover" loading="lazy"><span class="tag">${esc(p.name)}</span><span class="k lab"><span>${esc(p.kind)}</span><span>${p.imgs.length} photos</span></span></a>`;
+  }).join('');
+  $('#aWork').innerHTML = P.map(p => `<a href="#${p.id}">${esc(p.name)}</a>`).join(', ');
+
+  // Project page: staggered two-column gallery like a magazine spread
+  const PAIRS = [[['1 / span 6','0'],['8 / span 5','14vw']],[['2 / span 4','5vw'],['7 / span 6','0']]];
+  let cur = null, idx = 0, opener = null;
+  function renderProject(p) {
+    cur = p;
+    $('#pTitle').textContent = p.name;
+    $('#pKind').textContent = p.kind;
+    $('#pCount').textContent = p.imgs.length + ' photos';
+    const rows = []; let buf = [];
+    p.imgs.forEach((im, i) => {
+      if (im[1] > im[2]) { if (buf.length) { rows.push(buf); buf = []; } rows.push([{i, land:true}]); }
+      else { buf.push({i}); if (buf.length === 2) { rows.push(buf); buf = []; } }
+    });
+    if (buf.length) rows.push(buf);
+    let k = 0;
+    const cells = rows.flatMap(r => {
+      if (r[0].land) return [[r[0], '2 / span 10', '0']];
+      if (r.length === 1) return [[r[0], '6 / span 5', '0']];
+      const pat = PAIRS[k++ % 2];
+      return r.map((x, j) => [x, pat[j][0], pat[j][1]]);
+    });
+    $('#gal').innerHTML = cells.map(([x, col, mt]) => {
+      const im = p.imgs[x.i];
+      const sizes = x.land ? '(max-width:760px) 92vw, 80vw' : '(max-width:760px) 80vw, 46vw';
+      return `<button class="ph${x.land ? ' land' : ''}" type="button" data-i="${x.i}" style="grid-column:${col};margin-top:${mt}" aria-label="Open photo ${x.i + 1} of ${p.imgs.length}"><img src="${src(p.id,im[0],900)}" srcset="${set(p.id,im[0])}" sizes="${sizes}" width="${im[1]}" height="${im[2]}" alt="${esc(p.name)} shoot, photo ${x.i + 1}"${x.i > 1 ? ' loading="lazy"' : ''}></button>`;
+    }).join('');
+    $('#cred').innerHTML = p.cred.map(([r, n]) => `<b>${esc(r)}</b>${esc(n)}`).join(' ');
+    const at = P.indexOf(p), prev = P[(at - 1 + P.length) % P.length], next = P[(at + 1) % P.length];
+    $('#pn').innerHTML = `<a href="#${prev.id}"><small>Previous</small><span>${esc(prev.name)}</span></a><a href="#${next.id}"><small>Next</small><span>${esc(next.name)}</span></a>`;
+  }
+
+  // Lightbox
+  const lb = $('#lb'), lbI = $('#lbI');
+  function show(i) {
+    idx = (i + cur.imgs.length) % cur.imgs.length;
+    const im = cur.imgs[idx];
+    lbI.src = src(cur.id, im[0], 1800);
+    lbI.alt = `${cur.name} shoot, photo ${idx + 1}`;
+    $('#lbC').textContent = `${cur.name}  ${idx + 1} / ${cur.imgs.length}`;
+  }
+  function openLb(i, from) { opener = from; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; $('#lbX').focus(); }
+  function closeLb() { lb.hidden = true; document.body.style.overflow = ''; if (opener) opener.focus(); opener = null; }
+  $('#gal').addEventListener('click', e => { const b = e.target.closest('.ph'); if (b) openLb(+b.dataset.i, b); });
+  $('#lbX').addEventListener('click', closeLb);
+  $('#lbP').addEventListener('click', () => show(idx - 1));
+  $('#lbN').addEventListener('click', () => show(idx + 1));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  let tx = null;
+  lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); tx = null; });
+
+  // Contact form: not wired to a mail service yet, so say so instead of pretending to send
+  $('#cf').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, st = $('#fStatus');
+    if (!f.name.value.trim() || !/^\S+@\S+\.\S+$/.test(f.email.value) || !f.message.value.trim()) { st.textContent = 'Please add your name, a valid email and a message.'; return; }
+    st.textContent = 'The form is not connected yet. For now, please write to anabalto01@gmail.com.';
+  });
+  $('#toTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  // Routing on the hash: #work, #about, #contact, or a project id
+  function route() {
+    const h = location.hash.slice(1) || 'home';
+    const p = byId(h);
+    const v = p ? 'proj' : (['work','about','contact'].includes(h) ? h : 'home');
+    if (p) renderProject(p);
+    document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.dataset.v === v));
+    document.body.className = 'v-' + v + (v === 'work' || v === 'about' ? ' ox' : '') + (v === 'about' ? ' oxfoot' : '');
+    document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v || (v === 'proj' && a.dataset.v === 'work')));
+    const label = p ? p.name : {work:'Work', about:'About', contact:'Contact'}[v];
+    document.title = label ? `${label} | ${ME}` : ME;
+    if (!lb.hidden) closeLb();
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+  window.addEventListener('hashchange', route);
+  route();
+}
+</script>
+</body>
+</html>
