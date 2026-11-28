@@ -6,7 +6,7 @@ Live at **https://anamargbaltodano.com**. Static site, no build step: open `inde
 - Served by **GitHub Pages** from the `main` branch, root folder. Every push to `main` redeploys in a minute or two.
 - `CNAME` holds the custom domain. Don't delete it, or the site falls back to the github.io address.
 - Domain registered at **Namecheap** (renews Nov 27, 2027). DNS: four A records for `@` (185.199.108.153, .109.153, .110.153, .111.153) and a CNAME `www` → `fede09balto-gif.github.io`.
-- Turn on **Enforce HTTPS** in Settings → Pages once GitHub's DNS check passes.
+- **Enforce HTTPS** is on (since Nov 27, 2026): http and www both redirect to https://anamargbaltodano.com.
 
 ## Structure
 - `index.html` — the whole site (HTML, CSS, JS). Views are routed on the URL hash:
@@ -28,7 +28,6 @@ Live at **https://anamargbaltodano.com**. Static site, no build step: open `inde
 - Home: prints joined by binder rings (Ana's reference). Work: marquee + cards. Project: staggered two-column gallery, credits, prev/next, zoom view.
 
 ## Still to do
-- Enforce HTTPS once the DNS check passes.
 - Instagram handle for the Contact page.
 - Full credits per shoot (photographer, model, hair & make-up).
 - Contact form: connect to a form service (e.g. Formspree or Web3Forms) or remove it. It currently shows a "not connected yet" message.
