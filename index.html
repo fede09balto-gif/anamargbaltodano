@@ -134,7 +134,8 @@ body.ox .top nav a:hover,body.ox .top nav a.on{color:var(--blush)}
 .note{margin:22px 0 0;font:13px/1.5 var(--mono);opacity:.72}
 .crop{margin:clamp(56px,8vw,120px) calc(-1 * var(--gut)) 0;font:clamp(90px,17vw,300px)/.74 var(--disp);text-transform:uppercase;white-space:nowrap;color:var(--blush);overflow:hidden}
 /* contact */
-.contact{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:end;max-width:1400px;margin:0 auto;padding:clamp(120px,13vw,170px) var(--gut) clamp(48px,7vw,96px)}
+.contact{max-width:1400px;margin:0 auto;padding:clamp(120px,13vw,170px) var(--gut) clamp(48px,7vw,96px)}
+.contact>div{max-width:820px}
 .avail{max-width:30ch;margin:22px 0 0;font:italic clamp(23px,2.5vw,34px)/1.25 var(--disp)}
 .links{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}
 .links li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:15px 0;border-bottom:1px solid var(--line)}
@@ -142,14 +143,6 @@ body.ox .top nav a:hover,body.ox .top nav a.on{color:var(--blush)}
 .links a{font:15px var(--mono);color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
 .links a:hover{color:var(--ox)}
 .based{max-width:52ch;margin:16px 0 0;font:15px/1.7 var(--mono);color:var(--soft)}
-.form{background:var(--print);padding:clamp(22px,3vw,34px);box-shadow:var(--shadow);transform:rotate(.6deg)}
-.form h2{margin:0 0 18px;font:clamp(30px,3vw,40px)/1 var(--script);color:var(--ox)}
-.form label{display:block;margin:0 0 6px}
-.form input,.form textarea{display:block;width:100%;margin:0 0 16px;padding:12px;border:1px solid rgba(29,23,22,.28);border-radius:0;background:#fff;color:var(--ink);font:16px/1.4 var(--mono)}
-.form textarea{min-height:130px;resize:vertical}
-.send{min-height:44px;padding:0 24px;border:0;background:var(--ox);color:var(--cream);cursor:pointer}
-.send:hover{background:var(--ox2)}
-.status{min-height:1.5em;margin:12px 0 0;font:13px/1.5 var(--mono);color:var(--ox)}
 /* footer */
 .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;padding:22px var(--gut) 28px}
 .foot button{padding:8px 0;border:0;background:none;color:inherit;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit}
@@ -253,14 +246,6 @@ body.oxfoot .foot button:hover{color:var(--blush)}
           <li><span class="lab">Instagram</span><a href="https://www.instagram.com/anamargbalto/" target="_blank" rel="noopener">@anamargbalto</a></li>
         </ul>
       </div>
-      <form class="form" id="cf" novalidate>
-        <h2>Write to Ana</h2>
-        <label class="lab" for="fName">Name</label><input id="fName" name="name" autocomplete="name" required>
-        <label class="lab" for="fMail">Email</label><input id="fMail" name="email" type="email" autocomplete="email" required>
-        <label class="lab" for="fMsg">Message</label><textarea id="fMsg" name="message" required></textarea>
-        <button class="send lab" type="submit">Send message</button>
-        <p class="status" id="fStatus" role="status"></p>
-      </form>
     </div>
   </section>
 </main>
@@ -373,13 +358,6 @@ body.oxfoot .foot button:hover{color:var(--blush)}
   lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
   lb.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); tx = null; });
 
-  // Contact form: not wired to a mail service yet, so say so instead of pretending to send
-  $('#cf').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = e.target, st = $('#fStatus');
-    if (!f.name.value.trim() || !/^\S+@\S+\.\S+$/.test(f.email.value) || !f.message.value.trim()) { st.textContent = 'Please add your name, a valid email and a message.'; return; }
-    st.textContent = 'The form is not connected yet. For now, please write to anabalto01@gmail.com.';
-  });
   $('#toTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
   // Routing on the hash: #work, #about, #contact, or a project id

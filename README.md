@@ -30,5 +30,4 @@ Live at **https://anamargbaltodano.com**. Static site, no build step: open `inde
 ## Still to do
 - Instagram handle for the Contact page.
 - Full credits per shoot (photographer, model, hair & make-up).
-- Contact form: connect to a form service (e.g. Formspree or Web3Forms) or remove it. It currently shows a "not connected yet" message.
 - Optional: a portrait of Ana for About, an email on the domain, a Spanish version, Google Search Console.
