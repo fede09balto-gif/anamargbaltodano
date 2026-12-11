@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://anamargbaltodano.com/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,500&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE   occasion: a stylist's portfolio, hushed and editorial, the photos lead
    IDEA    a lookbook of prints clipped together with binder rings on paper (Ana's home reference)
@@ -45,6 +45,7 @@ body.ox a:focus-visible{outline-color:var(--blush)}
 .top{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:clamp(18px,3vw,36px) var(--gut)}
 .who{display:grid;color:inherit;text-decoration:none}
 .who span{font-weight:400;color:var(--soft)}
+body.v-home .who b{font-size:16px;font-style:italic;font-weight:700;color:var(--ox)}
 .top nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px clamp(18px,3vw,44px)}
 .top nav a{color:inherit;text-decoration:none;padding:4px 0}
 .top nav a:hover,.top nav a.on{color:var(--ox)}
@@ -121,10 +122,7 @@ body.ox .top nav a:hover,body.ox .top nav a.on{color:var(--blush)}
 .lbx{position:absolute;top:14px;right:14px;margin:0}
 /* about */
 .oxf{background:var(--grain),var(--ox);color:var(--cream);padding:clamp(120px,13vw,170px) var(--gut) 0;overflow:hidden}
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center;max-width:1320px;margin:0 auto}
-.aprint{position:relative;margin:0;background:var(--print);padding:12px 12px 0;box-shadow:0 20px 40px -22px rgba(0,0,0,.7);transform:rotate(-2.2deg)}
-.aprint img{display:block;width:100%;height:auto}
-.tape{position:absolute;top:-15px;left:50%;width:120px;height:30px;margin-left:-60px;background:rgba(240,198,204,.88);transform:rotate(3deg)}
+.about{max-width:1320px;margin:0 auto}
 .hello{margin:0 0 .15em;font:clamp(36px,4.2vw,56px)/1.1 var(--script);color:var(--blush)}
 .about .giant{color:var(--cream);font-size:clamp(58px,8vw,150px)}
 .bio{max-width:58ch;margin:30px 0 0;font:16px/1.75 var(--mono)}
@@ -166,7 +164,6 @@ body.oxfoot .foot button:hover{color:var(--blush)}
 .gal .ph:nth-child(even){margin-left:auto}
 .gal .ph.land{width:100%}
 .about,.contact{grid-template-columns:minmax(0,1fr)}
-.aprint{max-width:340px;margin:0 auto 0 4px}
 .contact{align-items:start}
 }
 @media (max-width:600px){
@@ -229,7 +226,6 @@ body.oxfoot .foot button:hover{color:var(--blush)}
 
   <section class="view oxf" data-v="about" aria-labelledby="aTitle">
     <div class="about">
-      <figure class="aprint"><span class="tape"></span><img src="images/pinko/pinko-02-900.jpg" srcset="images/pinko/pinko-02-900.jpg 900w, images/pinko/pinko-02-1800.jpg 1800w" sizes="(max-width:760px) 340px, 40vw" width="900" height="1350" alt="Full look from the Pinko shoot styled by Ana"><span class="tag">Pinko</span></figure>
       <div>
         <p class="hello">About me</p>
         <h1 class="giant" id="aTitle">Ana Margarita Baltodano</h1>
@@ -254,7 +250,7 @@ body.oxfoot .foot button:hover{color:var(--blush)}
         <p class="based">Based in Madrid, Spain, and open to international opportunities. For inquiries and collaborations, please get in touch.</p>
         <ul class="links">
           <li><span class="lab">Email</span><a href="mailto:anabalto01@gmail.com">anabalto01@gmail.com</a></li>
-          <li><span class="lab">Phone</span><a href="tel:+13058152574">+1 (305) 815-2574</a></li>
+          <li><span class="lab">Instagram</span><a href="https://www.instagram.com/anamargbalto/" target="_blank" rel="noopener">@anamargbalto</a></li>
         </ul>
       </div>
       <form class="form" id="cf" novalidate>
@@ -287,12 +283,13 @@ body.oxfoot .foot button:hover{color:var(--blush)}
   // Projects: id, name, kind, photos [file number, width, height] in display order, credits
   const ME = 'Ana Margarita Baltodano';
   const P = [
-    {id:'pinko', name:'Pinko', kind:'Editorial', imgs:[[1,4257,6386],[2,4168,6251],[4,6305,4203],[3,3849,5773],[5,4168,6252],[6,4348,6523]], cred:[['Styling',ME],['Brand','Pinko']]},
-    {id:'aquazzura', name:'Aquazzura', kind:'Still life', imgs:[[1,1371,1920],[2,1280,1920]], cred:[['Styling',ME],['Brand','Aquazzura']]},
+    {id:'pinko', name:'Pinko', kind:'E-commerce',imgs:[[1,4257,6386],[2,4168,6251],[4,6305,4203],[3,3849,5773],[5,4168,6252],[6,4348,6523]], cred:[['Styling',ME],['Brand','Pinko']]},
+    {id:'aquazzura', name:'Aquazzura', kind:'Still Life',imgs:[[1,1371,1920],[2,1280,1920]], cred:[['Styling',ME],['Brand','Aquazzura']]},
     {id:'pedro-del-hierro', name:'Pedro del Hierro', kind:'E-commerce', imgs:[[1,2333,3500],[2,2333,3500],[3,2333,3500],[4,2333,3500]], cred:[['Styling',ME],['Brand','Pedro del Hierro']]},
-    {id:'urban-cowboy', name:'Urban Cowboy', kind:'E-commerce', imgs:[[1,2333,3500],[2,2333,3500]], cred:[['Styling',ME],['Story','Urban Cowboy']]}
+    {id:'urban-cowboy', name:'Saint Laurent', kind:'Editorial', imgs:[[1,2333,3500],[2,2333,3500]], cred:[['Styling',ME],['Brand','Saint Laurent']]}
   ];
-  const HOME = [['pinko',-1.4],['aquazzura',1.1],['urban-cowboy',-0.9]];
+  // Home prints: project id, tilt, and an optional name shown only on the home page
+  const HOME = [['pinko',-1.4,'Between Textures'],['aquazzura',1.1,'The Silver Edit'],['urban-cowboy',-0.9]];
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const src = (id, n, size) => `images/${id}/${id}-${String(n).padStart(2,'0')}-${size}.jpg`;
@@ -301,10 +298,10 @@ body.oxfoot .foot button:hover{color:var(--blush)}
   const RING = '<svg viewBox="0 0 46 18" aria-hidden="true"><defs><linearGradient id="RG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".45" stop-color="#8d8a86"/><stop offset=".7" stop-color="#d9d7d3"/><stop offset="1" stop-color="#5f5b57"/></linearGradient></defs><ellipse cx="23" cy="9" rx="19.5" ry="6" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="3.2" transform="translate(.6 1.4)"/><ellipse cx="23" cy="9" rx="19.5" ry="6" fill="none" stroke="url(#RG)" stroke-width="2.6"/><path d="M8 5.6c4-2 10-2.8 15-2.8" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".9" stroke-linecap="round"/></svg>';
 
   // Home: chain of prints joined by binder rings
-  $('#chain').innerHTML = HOME.map(([id, r], i) => {
+  $('#chain').innerHTML = HOME.map(([id, r, label], i) => {
     const p = byId(id), im = p.imgs[0], last = i === HOME.length - 1;
     const holes = (i ? '<i class="hole ha p1"></i><i class="hole ha p2"></i>' : '') + (last ? '' : '<i class="hole hb p1"></i><i class="hole hb p2"></i>');
-    const print = `<a class="print" href="#${p.id}" style="--r:${r}deg" aria-label="${esc(p.name)} shoot">${holes}<img src="${src(p.id,im[0],900)}" srcset="${set(p.id,im[0])}" sizes="(max-width:600px) 64vw, 27vw" width="${im[1]}" height="${im[2]}" alt="${esc(p.name)} shoot styled by Ana"><span class="tag">${esc(p.name)}</span></a>`;
+    const print = `<a class="print" href="#${p.id}" style="--r:${r}deg" aria-label="${esc(label || p.name)} shoot">${holes}<img src="${src(p.id,im[0],900)}" srcset="${set(p.id,im[0])}" sizes="(max-width:600px) 64vw, 27vw" width="${im[1]}" height="${im[2]}" alt="${esc(label || p.name)} shoot styled by Ana"><span class="tag">${esc(label || p.name)}</span></a>`;
     return print + (last ? '' : `<span class="join"><i class="ring p1">${RING}</i><i class="ring p2">${RING}</i></span>`);
   }).join('');
 
