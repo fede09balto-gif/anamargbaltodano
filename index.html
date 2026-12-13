@@ -103,8 +103,8 @@ body.ox .top nav a:hover,body.ox .top nav a.on{color:var(--blush)}
 .ph{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .ph img{display:block;width:100%;height:auto;box-shadow:0 18px 30px -24px rgba(45,25,20,.6)}
 .cred{max-width:920px;margin:0 auto;padding:0 var(--gut) clamp(44px,6vw,80px);text-align:center;font:14px/1.8 var(--mono)}
-.cred b{font-weight:500;color:var(--ox);text-transform:uppercase;letter-spacing:.05em;margin:0 .45em 0 1.2em}
-.cred b:first-child{margin-left:0}
+.cred span{display:inline-block;margin:0 .7em;white-space:nowrap}
+.cred b{font-weight:500;color:var(--ox);text-transform:uppercase;letter-spacing:.05em;margin-right:.45em}
 .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 var(--gut);border-top:1px solid var(--line)}
 .pn a{padding:26px 0 34px;color:var(--ink);text-decoration:none}
 .pn a+a{text-align:right}
@@ -269,10 +269,10 @@ body.oxfoot .foot button:hover{color:var(--blush)}
   // Projects: id, name, kind, photos [file number, width, height] in display order, credits
   const ME = 'Ana Margarita Baltodano';
   const P = [
-    {id:'pinko', name:'Pinko', kind:'E-commerce',imgs:[[1,4257,6386],[2,4168,6251],[4,6305,4203],[3,3849,5773],[5,4168,6252],[6,4348,6523]], cred:[['Styling',ME],['Brand','Pinko']]},
-    {id:'aquazzura', name:'Aquazzura', kind:'Still Life',imgs:[[1,1371,1920],[2,1280,1920]], cred:[['Styling',ME],['Brand','Aquazzura']]},
-    {id:'pedro-del-hierro', name:'Pedro del Hierro', kind:'E-commerce', imgs:[[1,2333,3500],[2,2333,3500],[3,2333,3500],[4,2333,3500]], cred:[['Styling',ME],['Brand','Pedro del Hierro']]},
-    {id:'urban-cowboy', name:'Urban Cowboy', kind:'Editorial', imgs:[[1,2333,3500],[2,2333,3500]], cred:[['Styling',ME],['Story','Urban Cowboy']]}
+    {id:'pinko', name:'Pinko', kind:'E-commerce',imgs:[[1,4257,6386],[2,4168,6251],[4,6305,4203],[3,3849,5773],[5,4168,6252],[6,4348,6523]], cred:[['Photographer','Paula Diaz Marcos'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Allende Ubis'],['Jacket','Pinko'],['Pants','Pepe Jeans'],['Heels','Marni'],['Jewelry','H&M']]},
+    {id:'aquazzura', name:'Aquazzura', kind:'Still Life',imgs:[[1,1371,1920],[2,1280,1920]], cred:[['Photographer','Alexander Gross'],['Stylist',ME],['Purse','Aquazzura'],['Lamp','Zara Home']]},
+    {id:'pedro-del-hierro', name:'Pedro del Hierro', kind:'E-commerce', imgs:[[1,2333,3500],[2,2333,3500],[3,2333,3500],[4,2333,3500]], cred:[['Photographer','Diego Martinez'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Marco Gamo'],['Sweater & Pants','Pedro del Hierro'],['Shoes','Marni']]},
+    {id:'urban-cowboy', name:'Urban Cowboy', kind:'Editorial', imgs:[[1,2333,3500],[2,2333,3500]], cred:[['Photographer','Diego Martinez'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Marco Gamo'],['T-shirt','Nanushka'],['Jean shorts','Saint Laurent'],['Boots','Zara']]}
   ];
   // Home prints: project id, tilt, and an optional name shown only on the home page
   const HOME = [['pinko',-1.4,'Between Textures'],['aquazzura',1.1,'The Silver Edit'],['urban-cowboy',-0.9]];
@@ -328,7 +328,7 @@ body.oxfoot .foot button:hover{color:var(--blush)}
       const sizes = x.land ? '(max-width:760px) 92vw, 80vw' : '(max-width:760px) 80vw, 46vw';
       return `<button class="ph${x.land ? ' land' : ''}" type="button" data-i="${x.i}" style="grid-column:${col};margin-top:${mt}" aria-label="Open photo ${x.i + 1} of ${p.imgs.length}"><img src="${src(p.id,im[0],900)}" srcset="${set(p.id,im[0])}" sizes="${sizes}" width="${im[1]}" height="${im[2]}" alt="${esc(p.name)} shoot, photo ${x.i + 1}"${x.i > 1 ? ' loading="lazy"' : ''}></button>`;
     }).join('');
-    $('#cred').innerHTML = p.cred.map(([r, n]) => `<b>${esc(r)}</b>${esc(n)}`).join(' ');
+    $('#cred').innerHTML = p.cred.map(([r, n]) => `<span><b>${esc(r)}</b>${esc(n)}</span>`).join(' ');
     const at = P.indexOf(p), prev = P[(at - 1 + P.length) % P.length], next = P[(at + 1) % P.length];
     $('#pn').innerHTML = `<a href="#${prev.id}"><small>Previous</small><span>${esc(prev.name)}</span></a><a href="#${next.id}"><small>Next</small><span>${esc(next.name)}</span></a>`;
   }
