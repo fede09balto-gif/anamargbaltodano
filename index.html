@@ -295,10 +295,14 @@ body.oxfoot .foot button:hover{color:var(--blush)}
   }).join('');
 
   // Work: marquee + cards
-  // Brands shown in the banner that have no project page of their own
-  const BRANDS = ['Adidas', 'Juan Vidal'];
-  const names = P.map(p => `<a href="#${p.id}" tabindex="-1">${esc(p.name)}</a><b></b>`).join('') + BRANDS.map(n => `<span>${esc(n)}</span><b></b>`).join('');
+  // Banner: only brands used in the shoots. Featured names first, then every brand
+  // credited in a project (people's roles are skipped), without repeats.
+  const FEATURED = ['Adidas', 'Saint Laurent', 'Juan Vidal'];
+  const PEOPLE = ['Photographer', 'Stylist', 'Makeup & Hair', 'Model'];
+  const BRANDS = [...new Set([...FEATURED, ...P.flatMap(p => p.cred.filter(([r]) => !PEOPLE.includes(r)).map(([, n]) => n))])];
+  const names = BRANDS.map(n => `<span>${esc(n)}</span><b></b>`).join('');
   $('#track').innerHTML = names + names;
+  $('#track').style.animationDuration = Math.max(42, BRANDS.join('').length) + 's'; // keep the original reading speed
   $('#count').textContent = P.length + ' projects';
   const tilt = [-1, .8, -.6, 1.1];
   $('#grid').innerHTML = P.map((p, i) => {

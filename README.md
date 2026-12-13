@@ -22,6 +22,8 @@ Live at **https://anamargbaltodano.com**. Static site, no build step: open `inde
 2. Add an entry to `P` in `index.html`: id, name, kind, `imgs` as `[file number, width, height]` in display order, and credits.
 3. Push to `main`.
 
+The scrolling brand banner on Work builds itself from the credits: every brand credited in a project appears once, after the names in `FEATURED` (Adidas, Saint Laurent, Juan Vidal). People's roles (Photographer, Stylist, Makeup & Hair, Model) are skipped.
+
 ## Design
 - Paper background with grain, oxblood `#6d1424` as the accent, blush `#f0c6cc`.
 - Fonts (Google Fonts): Instrument Serif (display), Pinyon Script (handwritten names), DM Mono (labels and text).
