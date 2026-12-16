@@ -246,7 +246,7 @@ body.oxfoot .foot button:hover{color:var(--blush)}
     <div class="phead">
       <p class="kick">Styled by Ana</p>
       <h1 class="giant" id="pTitle"></h1>
-      <div class="meta lab"><span id="pKind"></span><span id="pCount"></span><a href="#work">All work</a></div>
+      <div class="meta lab"><span id="pKind"></span><a href="#work">All work</a></div>
     </div>
     <div class="gal" id="gal"></div>
     <p class="cred" id="cred"></p>
@@ -310,7 +310,7 @@ body.oxfoot .foot button:hover{color:var(--blush)}
     {id:'urban-cowboy', name:'Urban Cowboy', kind:'Editorial', imgs:[[1,2333,3500],[2,2333,3500]], cred:[['Photographer','Diego Martinez'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Marco Gamo'],['T-shirt','Nanushka'],['Jean shorts','Saint Laurent'],['Boots','Zara']]},
     {id:'casual-formality', name:'Casual Formality', kind:'Editorial', imgs:[[1,4363,6545],[2,4247,6370],[3,6456,4304]], cred:[['Photographer','Paula Diaz Marcos'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Izan Mane'],['Jacket','Adidas'],['Cap, button-down shirt, tie, pants, boots','Zara'],['Purse','Fendi'],['Glasses','Miu Miu']]},
     {id:'red-carpet', name:'Red Carpet', kind:'', imgs:[[1,4208,6312],[2,4331,6497],[3,3900,5851],[4,4182,6272],[5,4171,6256]], cred:[['Photographer','Paula Diaz Marcos'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Izabel Tevdoradze'],['Dress','Juan Vidal'],['Jacket','Zara'],['Jewelry','Fassino Joyeria'],['Heels','Jimmy Choo']]},
-    {id:'dior-still-life', name:'Dior Still Life', kind:'Still Life', imgs:[[1,1060,1484]], cred:[['Photographer','Alejandra Gomez'],['Stylist',ME],['Nail Polish','Dior'],['Macarons','Mallorquina']]}
+    {id:'dior-still-life', name:'Dior', kind:'Still Life', imgs:[[1,1060,1484]], cred:[['Photographer','Alejandra Gomez'],['Stylist',ME],['Nail Polish','Dior'],['Macarons','Mallorquina']]}
   ];
   // Home prints: project id, tilt, and an optional name shown only on the home page
   const HOME = [['pinko',-1.4,'Between Textures'],['aquazzura',1.1,'The Silver Edit'],['urban-cowboy',-0.9]];
@@ -342,7 +342,7 @@ body.oxfoot .foot button:hover{color:var(--blush)}
   const tilt = [-1, .8, -.6, 1.1];
   $('#grid').innerHTML = P.map((p, i) => {
     const im = p.imgs[0];
-    return `<a class="card" href="#${p.id}" style="--r:${tilt[i % 4]}deg"><img src="${src(p.id,im[0],900)}" srcset="${set(p.id,im[0])}" sizes="(max-width:900px) 46vw, 23vw" width="${im[1]}" height="${im[2]}" alt="${esc(p.name)} shoot cover" loading="lazy"><span class="tag">${esc(p.name)}</span><span class="k lab"><span>${esc(p.kind)}</span><span>${p.imgs.length} photo${p.imgs.length === 1 ? '' : 's'}</span></span></a>`;
+    return `<a class="card" href="#${p.id}" style="--r:${tilt[i % 4]}deg"><img src="${src(p.id,im[0],900)}" srcset="${set(p.id,im[0])}" sizes="(max-width:900px) 46vw, 23vw" width="${im[1]}" height="${im[2]}" alt="${esc(p.name)} shoot cover" loading="lazy"><span class="tag">${esc(p.name)}</span><span class="k lab"><span>${esc(p.kind) || '&nbsp;'}</span></span></a>`;
   }).join('');
   $('#aWork').innerHTML = P.map(p => `<a href="#${p.id}">${esc(p.name)}</a>`).join(', ');
 
@@ -353,7 +353,6 @@ body.oxfoot .foot button:hover{color:var(--blush)}
     cur = p;
     $('#pTitle').textContent = p.name;
     $('#pKind').textContent = p.kind;
-    $('#pCount').textContent = p.imgs.length + (p.imgs.length === 1 ? ' photo' : ' photos');
     const rows = []; let buf = [];
     p.imgs.forEach((im, i) => {
       if (im[1] > im[2]) { if (buf.length) { rows.push(buf); buf = []; } rows.push([{i, land:true}]); }
