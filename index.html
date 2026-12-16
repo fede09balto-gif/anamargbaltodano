@@ -77,6 +77,16 @@ body.ox .top nav a:hover,body.ox .top nav a.on{color:var(--blush)}
 .ring.p1{top:calc(28% - 9px)}
 .ring.p2{top:calc(68% - 9px)}
 .ring svg{display:block;width:100%;height:100%;overflow:visible}
+/* home intro: a closed portfolio rises, opens like a book, and the prints fan out */
+.home.intro{overflow:hidden}
+.book{position:absolute;z-index:4;pointer-events:none;perspective:2000px}
+.cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 6px 6px 2px}
+.front{display:grid;place-items:center;padding:0 14%;text-align:center;color:var(--cream);background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(0,0,0,0) 8%),var(--grain),var(--ox);box-shadow:0 34px 60px -30px rgba(45,10,18,.75)}
+.front::before{content:"";position:absolute;inset:14px 14px 14px 22px;border:1px solid rgba(240,198,204,.45)}
+.front b{display:block;font:400 calc(var(--bw) * .12)/1.08 var(--script);color:var(--blush)}
+.front i{display:block;margin-top:16px;font:500 12px/1.4 var(--mono);font-style:normal;letter-spacing:.2em;text-transform:uppercase}
+.back{transform:rotateY(180deg);background:linear-gradient(270deg,rgba(0,0,0,.12),rgba(0,0,0,0) 10%),var(--grain),var(--print);box-shadow:0 30px 50px -30px rgba(45,25,20,.5)}
 /* work */
 .mq{background:var(--grain),var(--ox);color:var(--cream);padding:clamp(130px,13vw,170px) 0 clamp(14px,2vw,26px);overflow:hidden}
 .track{display:flex;width:max-content;animation:slide 42s linear infinite}
@@ -86,7 +96,8 @@ body.ox .top nav a:hover,body.ox .top nav a.on{color:var(--blush)}
 .track b{display:inline-block;width:.15em;height:.15em;margin-right:.32em;border-radius:50%;background:var(--blush);vertical-align:.28em}
 @keyframes slide{to{transform:translateX(-50%)}}
 .sub{display:flex;justify-content:space-between;gap:16px;padding:26px var(--gut) 0}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);padding:clamp(22px,3vw,40px) var(--gut) clamp(56px,7vw,100px)}
+.grid{--g:clamp(18px,2.4vw,36px);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g);padding:clamp(22px,3vw,40px) var(--gut) clamp(56px,7vw,100px)}
+.grid>.card{flex:0 0 calc((100% - 2 * var(--g)) / 3)}
 .card{display:block;background:var(--print);padding:10px 10px 0;box-shadow:var(--shadow);color:inherit;text-decoration:none;transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .card:hover,.card:focus-visible{transform:rotate(0deg) translateY(-6px)}
 .card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
@@ -98,6 +109,7 @@ body.ox .top nav a:hover,body.ox .top nav a.on{color:var(--blush)}
 .kick{margin:0 0 .1em;font:clamp(28px,3.2vw,44px)/1.1 var(--script);color:var(--ox)}
 .giant{margin:0;font:400 clamp(64px,11vw,200px)/.86 var(--disp);text-transform:uppercase;letter-spacing:-.015em;color:var(--ox);text-wrap:balance}
 .meta{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:24px;color:var(--soft)}
+.meta span:empty{display:none}
 .meta a{color:var(--ink)}
 .gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:clamp(40px,6vw,96px);align-items:start;padding:clamp(16px,3vw,40px) var(--gut) clamp(56px,8vw,110px)}
 .ph{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
@@ -151,8 +163,7 @@ body.ox .top nav a:hover,body.ox .top nav a.on{color:var(--blush)}
 body.v-home .foot{display:none}
 body.oxfoot .foot{background:var(--grain),var(--ox);color:var(--cream)}
 body.oxfoot .foot button:hover{color:var(--blush)}
-@media (min-width:601px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.grid>.card{flex-basis:calc((100% - var(--g)) / 2)}}
 @media (max-width:760px){
 .gal{grid-template-columns:minmax(0,1fr);row-gap:26px}
 .gal .ph{grid-column:auto!important;margin-top:0!important;width:86%}
@@ -275,7 +286,8 @@ body.oxfoot .foot button:hover{color:var(--blush)}
     {id:'pedro-del-hierro', name:'Pedro del Hierro', kind:'E-commerce', imgs:[[1,2333,3500],[2,2333,3500],[3,2333,3500],[4,2333,3500]], cred:[['Photographer','Diego Martinez'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Marco Gamo'],['Sweater & Pants','Pedro del Hierro'],['Shoes','Marni']]},
     {id:'urban-cowboy', name:'Urban Cowboy', kind:'Editorial', imgs:[[1,2333,3500],[2,2333,3500]], cred:[['Photographer','Diego Martinez'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Marco Gamo'],['T-shirt','Nanushka'],['Jean shorts','Saint Laurent'],['Boots','Zara']]},
     {id:'casual-formality', name:'Casual Formality', kind:'Editorial', imgs:[[1,4363,6545],[2,4247,6370],[3,6456,4304]], cred:[['Photographer','Paula Diaz Marcos'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Izan Mane'],['Jacket','Adidas'],['Cap, button-down shirt, tie, pants, boots','Zara'],['Purse','Fendi'],['Glasses','Miu Miu']]},
-    {id:'red-carpet', name:'Red Carpet', kind:'Editorial', imgs:[[1,4208,6312],[2,4331,6497],[3,3900,5851],[4,4182,6272],[5,4171,6256]], cred:[['Photographer','Paula Diaz Marcos'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Izabel Tevdoradze'],['Dress','Juan Vidal'],['Jacket','Zara'],['Jewelry','Fassino Joyeria'],['Heels','Jimmy Choo']]}
+    {id:'red-carpet', name:'Red Carpet', kind:'', imgs:[[1,4208,6312],[2,4331,6497],[3,3900,5851],[4,4182,6272],[5,4171,6256]], cred:[['Photographer','Paula Diaz Marcos'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Izabel Tevdoradze'],['Dress','Juan Vidal'],['Jacket','Zara'],['Jewelry','Fassino Joyeria'],['Heels','Jimmy Choo']]},
+    {id:'dior-still-life', name:'Dior Still Life', kind:'Still Life', imgs:[[1,1060,1484]], cred:[['Photographer','Alejandra Gomez'],['Stylist',ME],['Nail Polish','Dior'],['Macarons','Mallorquina']]}
   ];
   // Home prints: project id, tilt, and an optional name shown only on the home page
   const HOME = [['pinko',-1.4,'Between Textures'],['aquazzura',1.1,'The Silver Edit'],['urban-cowboy',-0.9]];
@@ -307,7 +319,7 @@ body.oxfoot .foot button:hover{color:var(--blush)}
   const tilt = [-1, .8, -.6, 1.1];
   $('#grid').innerHTML = P.map((p, i) => {
     const im = p.imgs[0];
-    return `<a class="card" href="#${p.id}" style="--r:${tilt[i % 4]}deg"><img src="${src(p.id,im[0],900)}" srcset="${set(p.id,im[0])}" sizes="(max-width:900px) 46vw, 23vw" width="${im[1]}" height="${im[2]}" alt="${esc(p.name)} shoot cover" loading="lazy"><span class="tag">${esc(p.name)}</span><span class="k lab"><span>${esc(p.kind)}</span><span>${p.imgs.length} photos</span></span></a>`;
+    return `<a class="card" href="#${p.id}" style="--r:${tilt[i % 4]}deg"><img src="${src(p.id,im[0],900)}" srcset="${set(p.id,im[0])}" sizes="(max-width:900px) 46vw, 23vw" width="${im[1]}" height="${im[2]}" alt="${esc(p.name)} shoot cover" loading="lazy"><span class="tag">${esc(p.name)}</span><span class="k lab"><span>${esc(p.kind)}</span><span>${p.imgs.length} photo${p.imgs.length === 1 ? '' : 's'}</span></span></a>`;
   }).join('');
   $('#aWork').innerHTML = P.map(p => `<a href="#${p.id}">${esc(p.name)}</a>`).join(', ');
 
@@ -318,7 +330,7 @@ body.oxfoot .foot button:hover{color:var(--blush)}
     cur = p;
     $('#pTitle').textContent = p.name;
     $('#pKind').textContent = p.kind;
-    $('#pCount').textContent = p.imgs.length + ' photos';
+    $('#pCount').textContent = p.imgs.length + (p.imgs.length === 1 ? ' photo' : ' photos');
     const rows = []; let buf = [];
     p.imgs.forEach((im, i) => {
       if (im[1] > im[2]) { if (buf.length) { rows.push(buf); buf = []; } rows.push([{i, land:true}]); }
@@ -328,7 +340,7 @@ body.oxfoot .foot button:hover{color:var(--blush)}
     let k = 0;
     const cells = rows.flatMap(r => {
       if (r[0].land) return [[r[0], '2 / span 10', '0']];
-      if (r.length === 1) return [[r[0], '6 / span 5', '0']];
+      if (r.length === 1) return [[r[0], p.imgs.length === 1 ? '4 / span 6' : '6 / span 5', '0']];
       const pat = PAIRS[k++ % 2];
       return r.map((x, j) => [x, pat[j][0], pat[j][1]]);
     });
@@ -370,7 +382,62 @@ body.oxfoot .foot button:hover{color:var(--blush)}
 
   $('#toTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
+  // Home intro, once per page load: a closed portfolio rises from the bottom to the
+  // centre, the cover swings open like a book, and the three prints fan out into the
+  // ring-bound chain. Any tap, scroll or key skips it; reduced motion turns it off.
+  let endIntro = null;
+  function intro() {
+    const home = $('.home'), chain = $('#chain');
+    const prints = [...chain.querySelectorAll('.print')];
+    if (!prints.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+    const hr = home.getBoundingClientRect();
+    const rects = prints.map(el => el.getBoundingClientRect());
+    const vertical = getComputedStyle(chain).flexDirection === 'column';
+    const cx = vertical ? rects[0].left + rects[0].width / 2 : (rects[0].left + rects[rects.length - 1].right) / 2;
+    const cy = vertical ? rects[0].top + rects[0].height / 2 : (Math.min(...rects.map(r => r.top)) + Math.max(...rects.map(r => r.bottom))) / 2;
+    const bw = Math.max(...rects.map(r => r.width)) + 26, bh = Math.max(...rects.map(r => r.height)) + 26;
+    const book = document.createElement('div');
+    book.className = 'book';
+    book.setAttribute('aria-hidden', 'true');
+    Object.assign(book.style, {left: (cx - hr.left - bw / 2) + 'px', top: (cy - hr.top - bh / 2) + 'px', width: bw + 'px', height: bh + 'px'});
+    book.style.setProperty('--bw', bw + 'px');
+    book.innerHTML = '<div class="cover"><div class="face front"><div><b>Ana Margarita Baltodano</b><i>Portfolio</i></div></div><div class="face back"></div></div>';
+    home.classList.add('intro');
+    home.appendChild(book);
+    const runs = [];
+    const go = (el, kf, opt) => { const a = el.animate(kf, opt); runs.push(a); return a; };
+    const RISE = 1150, HOLD = 380, OPEN = 1250, SPREAD = 1050, STAG = 120;
+    const tOpen = RISE + HOLD, tSpread = tOpen + OPEN * 0.5;
+    go(book, [{transform: 'translateY(75vh) rotate(-5deg)', opacity: 0}, {opacity: 1, offset: 0.3}, {transform: 'none', opacity: 1}], {duration: RISE, easing: 'cubic-bezier(.16,.84,.24,1)', fill: 'backwards'});
+    go(book.querySelector('.cover'), [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(-176deg)'}], {duration: OPEN, delay: tOpen, easing: 'cubic-bezier(.62,0,.32,1)', fill: 'both'});
+    go(book, [{opacity: 1}, {opacity: 0, transform: 'translateX(-24px)'}], {duration: 550, delay: tOpen + OPEN - 150, easing: 'ease-in', fill: 'forwards'});
+    const tilt = [-3, 2.5, -1.5];
+    prints.forEach((el, i) => {
+      const r = rects[i];
+      const dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
+      el.style.zIndex = String(prints.length - i); // first print is the top page
+      go(el, [{opacity: 0}, {opacity: 1}], {duration: 1, delay: tOpen, fill: 'both'});
+      go(el, [{transform: `translate(${dx}px, ${dy}px) rotate(${tilt[i % 3]}deg) scale(.96)`}, {transform: getComputedStyle(el).transform}], {duration: SPREAD, delay: tSpread + i * STAG, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards'});
+    });
+    const tEnd = tSpread + (prints.length - 1) * STAG + SPREAD;
+    [...chain.querySelectorAll('.join'), ...home.querySelectorAll('.corner')].forEach(el =>
+      go(el, [{opacity: 0}, {opacity: 1}], {duration: 600, delay: tEnd - 250, fill: 'backwards'}));
+    const skip = () => endIntro && endIntro();
+    const evs = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+    endIntro = () => {
+      endIntro = null;
+      runs.forEach(a => a.cancel());
+      prints.forEach(el => { el.style.zIndex = ''; });
+      book.remove();
+      home.classList.remove('intro');
+      evs.forEach(e => removeEventListener(e, skip));
+    };
+    evs.forEach(e => addEventListener(e, skip, {passive: true}));
+    Promise.all(runs.map(a => a.finished)).then(() => endIntro && endIntro(), () => {});
+  }
+
   // Routing on the hash: #work, #about, #contact, or a project id
+  let firstRoute = true;
   function route() {
     const h = location.hash.slice(1) || 'home';
     const p = byId(h);
@@ -383,6 +450,8 @@ body.oxfoot .foot button:hover{color:var(--blush)}
     document.title = label ? `${label} | ${ME}` : ME;
     if (!lb.hidden) closeLb();
     window.scrollTo({top:0, behavior:'instant'});
+    if (endIntro && v !== 'home') endIntro();
+    if (firstRoute) { firstRoute = false; if (v === 'home') requestAnimationFrame(intro); }
   }
   window.addEventListener('hashchange', route);
   route();
