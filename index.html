@@ -151,8 +151,7 @@ body.ox .top nav a:hover,body.ox .top nav a.on{color:var(--blush)}
 body.v-home .foot{display:none}
 body.oxfoot .foot{background:var(--grain),var(--ox);color:var(--cream)}
 body.oxfoot .foot button:hover{color:var(--blush)}
-@media (min-width:1100px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.card .tag{font-size:clamp(20px,1.9vw,30px)}}
-@media (max-width:1099px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:601px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){
 .gal{grid-template-columns:minmax(0,1fr);row-gap:26px}
@@ -275,7 +274,8 @@ body.oxfoot .foot button:hover{color:var(--blush)}
     {id:'aquazzura', name:'Aquazzura', kind:'Still Life',imgs:[[1,1371,1920],[2,1280,1920]], cred:[['Photographer','Alexander Gross'],['Stylist',ME],['Purse','Aquazzura'],['Lamp','Zara Home']]},
     {id:'pedro-del-hierro', name:'Pedro del Hierro', kind:'E-commerce', imgs:[[1,2333,3500],[2,2333,3500],[3,2333,3500],[4,2333,3500]], cred:[['Photographer','Diego Martinez'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Marco Gamo'],['Sweater & Pants','Pedro del Hierro'],['Shoes','Marni']]},
     {id:'urban-cowboy', name:'Urban Cowboy', kind:'Editorial', imgs:[[1,2333,3500],[2,2333,3500]], cred:[['Photographer','Diego Martinez'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Marco Gamo'],['T-shirt','Nanushka'],['Jean shorts','Saint Laurent'],['Boots','Zara']]},
-    {id:'casual-formality', name:'Casual Formality', kind:'Editorial', imgs:[[1,4363,6545],[2,4247,6370],[3,6456,4304]], cred:[['Photographer','Paula Diaz Marcos'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Izan Mane'],['Jacket','Adidas'],['Cap, button-down shirt, tie, pants, boots','Zara'],['Purse','Fendi'],['Glasses','Miu Miu']]}
+    {id:'casual-formality', name:'Casual Formality', kind:'Editorial', imgs:[[1,4363,6545],[2,4247,6370],[3,6456,4304]], cred:[['Photographer','Paula Diaz Marcos'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Izan Mane'],['Jacket','Adidas'],['Cap, button-down shirt, tie, pants, boots','Zara'],['Purse','Fendi'],['Glasses','Miu Miu']]},
+    {id:'red-carpet', name:'Red Carpet', kind:'Editorial', imgs:[[1,4208,6312],[2,4331,6497],[3,3900,5851],[4,4182,6272],[5,4171,6256]], cred:[['Photographer','Paula Diaz Marcos'],['Stylist',ME],['Makeup & Hair','Daniela Puello'],['Model','Izabel Tevdoradze'],['Dress','Juan Vidal'],['Jacket','Zara'],['Jewelry','Fassino Joyeria'],['Heels','Jimmy Choo']]}
   ];
   // Home prints: project id, tilt, and an optional name shown only on the home page
   const HOME = [['pinko',-1.4,'Between Textures'],['aquazzura',1.1,'The Silver Edit'],['urban-cowboy',-0.9]];
