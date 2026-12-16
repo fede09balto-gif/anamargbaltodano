@@ -77,16 +77,38 @@ body.ox .top nav a:hover,body.ox .top nav a.on{color:var(--blush)}
 .ring.p1{top:calc(28% - 9px)}
 .ring.p2{top:calc(68% - 9px)}
 .ring svg{display:block;width:100%;height:100%;overflow:visible}
-/* home intro: a closed portfolio rises, opens like a book, and the prints fan out */
+/* home intro: a closed portfolio rises, opens like a book, the prints deal out */
+.intro-wait .home .print,.intro-wait .home .ring svg,.intro-wait .home .corner{opacity:0;animation:introSafe 0s 9s forwards}
+@keyframes introSafe{to{opacity:1}}
+.intro-wait .home.on{animation:none}
 .home.intro{overflow:hidden}
-.book{position:absolute;z-index:4;pointer-events:none;perspective:2000px}
+.home.intro .print{pointer-events:none;transition:none;will-change:transform,opacity}
+.home.intro .join{z-index:9}
+.bk{position:absolute;pointer-events:none;will-change:transform,opacity}
+.bk-top{perspective:1800px}
+.bk-lift,.bk-board,.bk-page,.bk-cast{position:absolute;inset:0}
+.bk-lift{border-radius:4px;box-shadow:0 50px 80px -30px rgba(45,10,18,.5),0 20px 34px -18px rgba(45,10,18,.3)}
+.bk-board{border-radius:3px;background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,0) 12px),var(--grain),var(--ox2);box-shadow:0 1px 2px rgba(45,10,18,.35),0 26px 40px -24px rgba(45,10,18,.65)}
+.bk-page,.bk-cast{inset:5px 5px 5px 2px}
+.bk-page{background:linear-gradient(90deg,rgba(70,35,30,.2),rgba(70,35,30,0) 16px),var(--grain),var(--print);box-shadow:1px 0 0 #e6dfd4,2px 0 0 #fbf9f5,3px 0 0 #e2d9cc}
+.bk-cast{opacity:0;transform-origin:left center;background:linear-gradient(90deg,rgba(40,10,14,.55),rgba(40,10,14,.2) 45%,rgba(40,10,14,0))}
 .cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 6px 6px 2px}
-.front{display:grid;place-items:center;padding:0 14%;text-align:center;color:var(--cream);background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(0,0,0,0) 8%),var(--grain),var(--ox);box-shadow:0 34px 60px -30px rgba(45,10,18,.75)}
-.front::before{content:"";position:absolute;inset:14px 14px 14px 22px;border:1px solid rgba(240,198,204,.45)}
-.front b{display:block;font:400 calc(var(--bw) * .12)/1.08 var(--script);color:var(--blush)}
-.front i{display:block;margin-top:16px;font:500 12px/1.4 var(--mono);font-style:normal;letter-spacing:.2em;text-transform:uppercase}
-.back{transform:rotateY(180deg);background:linear-gradient(270deg,rgba(0,0,0,.12),rgba(0,0,0,0) 10%),var(--grain),var(--print);box-shadow:0 30px 50px -30px rgba(45,25,20,.5)}
+.face{position:absolute;inset:0;display:grid;place-items:center;padding:0 13%;overflow:hidden;text-align:center;border-radius:3px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face>div{position:relative}
+.face b{display:block;font-weight:400;font-family:var(--script)}
+.face em{display:block;font:500 max(8px,calc(var(--bw) * .03))/1.4 var(--mono);font-style:normal;letter-spacing:.26em;text-transform:uppercase}
+.frame{position:absolute;inset:12px 12px 12px 20px;border:1px solid}
+.shade{position:absolute;inset:0;opacity:0;background:#1d0509}
+.front{color:var(--blush);background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(0,0,0,.08) 10px,rgba(0,0,0,.3) 11px,rgba(255,255,255,.12) 12.5px,rgba(0,0,0,0) 16px),var(--grain),var(--ox)}
+.front .frame{border-color:rgba(240,198,204,.42)}
+.front b{font-size:calc(var(--bw) * .118);line-height:1.06;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.front .rule{display:block;width:calc(var(--bw) * .1);height:1px;margin:calc(var(--bw) * .05) auto calc(var(--bw) * .04);background:currentColor;opacity:.55}
+.front em{color:var(--cream)}
+.sheen{position:absolute;inset:-10% -60%;transform:translateX(-38%);background:linear-gradient(105deg,transparent 43%,rgba(255,228,233,.15) 50%,transparent 57%)}
+.back{transform:rotateY(180deg);color:var(--ox);background:linear-gradient(270deg,rgba(80,15,25,.24),rgba(80,15,25,0) 16px),var(--grain),var(--blush);box-shadow:0 1px 2px rgba(45,10,18,.25),0 26px 40px -24px rgba(45,10,18,.55)}
+.back .frame{inset:12px 20px 12px 12px;border-color:rgba(109,20,36,.28)}
+.back b{font-size:calc(var(--bw) * .09);line-height:1.1;margin-bottom:calc(var(--bw) * .035)}
+.back em{opacity:.75}
 /* work */
 .mq{background:var(--grain),var(--ox);color:var(--cream);padding:clamp(130px,13vw,170px) 0 clamp(14px,2vw,26px);overflow:hidden}
 .track{display:flex;width:max-content;animation:slide 42s linear infinite}
@@ -198,6 +220,7 @@ body.oxfoot .foot button:hover{color:var(--blush)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.view.on{animation:none}.print,.card{transition:none}}
 </style>
+<script>if((location.hash||'#home')==='#home'&&window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&Element.prototype.animate)document.documentElement.classList.add('intro-wait')</script>
 </head>
 <body class="v-home">
 <header class="top lab">
@@ -382,58 +405,130 @@ body.oxfoot .foot button:hover{color:var(--blush)}
 
   $('#toTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
-  // Home intro, once per page load: a closed portfolio rises from the bottom to the
-  // centre, the cover swings open like a book, and the three prints fan out into the
-  // ring-bound chain. Any tap, scroll or key skips it; reduced motion turns it off.
+  // Home intro, once per page load. A closed portfolio rises to the centre, its cover
+  // opens like a book while the spread glides to the middle, then the three prints deal
+  // out into the ring-bound chain and the book dissolves beneath them. It waits for the
+  // fonts and photos so nothing pops in; a tap, scroll or key fast-forwards it; resizing
+  // or leaving the page finishes it at once; reduced motion turns it off (head script).
   let endIntro = null;
-  function intro() {
+  const unwait = () => document.documentElement.classList.remove('intro-wait');
+  async function intro() {
     const home = $('.home'), chain = $('#chain');
     const prints = [...chain.querySelectorAll('.print')];
-    if (!prints.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
-    const hr = home.getBoundingClientRect();
-    const rects = prints.map(el => el.getBoundingClientRect());
-    const vertical = getComputedStyle(chain).flexDirection === 'column';
-    const cx = vertical ? rects[0].left + rects[0].width / 2 : (rects[0].left + rects[rects.length - 1].right) / 2;
-    const cy = vertical ? rects[0].top + rects[0].height / 2 : (Math.min(...rects.map(r => r.top)) + Math.max(...rects.map(r => r.bottom))) / 2;
-    const bw = Math.max(...rects.map(r => r.width)) + 26, bh = Math.max(...rects.map(r => r.height)) + 26;
-    const book = document.createElement('div');
-    book.className = 'book';
-    book.setAttribute('aria-hidden', 'true');
-    Object.assign(book.style, {left: (cx - hr.left - bw / 2) + 'px', top: (cy - hr.top - bh / 2) + 'px', width: bw + 'px', height: bh + 'px'});
-    book.style.setProperty('--bw', bw + 'px');
-    book.innerHTML = '<div class="cover"><div class="face front"><div><b>Ana Margarita Baltodano</b><i>Portfolio</i></div></div><div class="face back"></div></div>';
-    home.classList.add('intro');
-    home.appendChild(book);
-    const runs = [];
-    const go = (el, kf, opt) => { const a = el.animate(kf, opt); runs.push(a); return a; };
-    const RISE = 1150, HOLD = 380, OPEN = 1250, SPREAD = 1050, STAG = 120;
-    const tOpen = RISE + HOLD, tSpread = tOpen + OPEN * 0.5;
-    go(book, [{transform: 'translateY(75vh) rotate(-5deg)', opacity: 0}, {opacity: 1, offset: 0.3}, {transform: 'none', opacity: 1}], {duration: RISE, easing: 'cubic-bezier(.16,.84,.24,1)', fill: 'backwards'});
-    go(book.querySelector('.cover'), [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(-176deg)'}], {duration: OPEN, delay: tOpen, easing: 'cubic-bezier(.62,0,.32,1)', fill: 'both'});
-    go(book, [{opacity: 1}, {opacity: 0, transform: 'translateX(-24px)'}], {duration: 550, delay: tOpen + OPEN - 150, easing: 'ease-in', fill: 'forwards'});
-    const tilt = [-3, 2.5, -1.5];
-    prints.forEach((el, i) => {
-      const r = rects[i];
-      const dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
-      el.style.zIndex = String(prints.length - i); // first print is the top page
-      go(el, [{opacity: 0}, {opacity: 1}], {duration: 1, delay: tOpen, fill: 'both'});
-      go(el, [{transform: `translate(${dx}px, ${dy}px) rotate(${tilt[i % 3]}deg) scale(.96)`}, {transform: getComputedStyle(el).transform}], {duration: SPREAD, delay: tSpread + i * STAG, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards'});
-    });
-    const tEnd = tSpread + (prints.length - 1) * STAG + SPREAD;
-    [...chain.querySelectorAll('.join'), ...home.querySelectorAll('.corner')].forEach(el =>
-      go(el, [{opacity: 0}, {opacity: 1}], {duration: 600, delay: tEnd - 250, fill: 'backwards'}));
-    const skip = () => endIntro && endIntro();
-    const evs = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
-    endIntro = () => {
-      endIntro = null;
+    if (!prints.length || !document.documentElement.classList.contains('intro-wait')) return unwait();
+    const runs = [], els = [], evs = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const FAST = 7;
+    let fast = false, dead = false, skipped;
+    const skipP = new Promise(r => { skipped = r; });
+    const go = (el, kf, opt) => { const a = el.animate(kf, opt); if (fast) a.playbackRate = FAST; runs.push(a); return a; };
+    const skip = () => {
+      if (fast) return;
+      fast = true; skipped();
+      runs.forEach(a => a.updatePlaybackRate ? a.updatePlaybackRate(FAST) : (a.playbackRate = FAST));
+    };
+    const w0 = innerWidth;
+    const resized = () => { if (Math.abs(innerWidth - w0) > 1) finish(); }; // a real width change, not a phone's toolbar
+    const finish = () => {
+      if (dead) return;
+      dead = true; endIntro = null;
       runs.forEach(a => a.cancel());
       prints.forEach(el => { el.style.zIndex = ''; });
-      book.remove();
+      els.forEach(el => el.remove());
       home.classList.remove('intro');
+      unwait();
       evs.forEach(e => removeEventListener(e, skip));
+      removeEventListener('resize', resized);
     };
+    endIntro = finish;
+    home.classList.add('intro');
     evs.forEach(e => addEventListener(e, skip, {passive: true}));
-    Promise.all(runs.map(a => a.finished)).then(() => endIntro && endIntro(), () => {});
+    addEventListener('resize', resized);
+
+    // 1. Fonts first (the cover is set in the script face), at most 1.2 s.
+    const font = f => { try { return document.fonts.load(f); } catch (e) { return null; } };
+    if (document.fonts) await Promise.race([Promise.all([font('400 48px "Pinyon Script"'), font('500 12px "DM Mono"')]).catch(() => {}), sleep(1200), skipP]);
+    if (dead) return;
+    if (fast) return finish();
+    const photos = Promise.all(prints.map(el => { const im = el.querySelector('img'); return im.decode ? im.decode().catch(() => {}) : null; }));
+
+    // Geometry, measured once the layout is final
+    const hr = home.getBoundingClientRect(), cr = chain.getBoundingClientRect();
+    const box = prints.map(el => { const r = el.getBoundingClientRect(); return {x: r.left + r.width / 2 - hr.left, y: r.top + r.height / 2 - hr.top, w: el.offsetWidth, h: el.offsetHeight, r: parseFloat(el.style.getPropertyValue('--r')) || 0}; });
+    const vertical = getComputedStyle(chain).flexDirection === 'column';
+    const cx = vertical ? box[0].x : cr.left + cr.width / 2 - hr.left;
+    const cy = vertical ? box[0].y : cr.top + cr.height / 2 - hr.top;
+    const PAD = 22, pw = Math.max(...box.map(b => b.w)), ph = Math.max(...box.map(b => b.h));
+    const k = Math.min(1, (innerWidth - 40) / (2 * (pw + 2 * PAD)), innerHeight * .74 / (ph + 2 * PAD));
+    const bw = k * (pw + 2 * PAD), bh = k * (ph + 2 * PAD), SHIFT = bw / 2, sc = k * .97;
+    const mk = (cls, html) => {
+      const d = document.createElement('div');
+      d.className = 'bk ' + cls;
+      d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = html;
+      Object.assign(d.style, {left: (cx - bw / 2) + 'px', top: (cy - bh / 2) + 'px', width: bw + 'px', height: bh + 'px'});
+      d.style.setProperty('--bw', bw + 'px');
+      els.push(d);
+      return d;
+    };
+    const base = mk('bk-base', '<span class="bk-lift"></span><span class="bk-board"></span><span class="bk-page"></span>');
+    const lid = mk('bk-top', '<span class="bk-cast"></span><div class="cover">'
+      + '<div class="face front"><span class="frame"></span><div><b>Ana Margarita<br>Baltodano</b><span class="rule"></span><em>Portfolio</em></div><span class="sheen"></span><span class="shade"></span></div>'
+      + '<div class="face back"><span class="frame"></span><div><b>Selected work</b><em>Madrid &middot; 2026</em></div><span class="shade"></span></div></div>');
+    lid.style.zIndex = prints.length + 2;
+    chain.before(base, lid);
+
+    // 2. The closed book rises from below and settles; a soft light runs across the cover.
+    const RISE = 1150, HOLD = 350, OPEN = 1200, GAP = 40, DEAL = 1050, STEP = 70;
+    const E_RISE = 'cubic-bezier(.2,.72,.2,1)', E_OPEN = 'cubic-bezier(.6,0,.3,1)', E_DEAL = 'cubic-bezier(.45,0,.15,1)', E_SOFT = 'cubic-bezier(.2,.8,.2,1)';
+    let rise;
+    [base, lid].forEach(b => { rise = go(b, [{transform: 'translateY(78vh) rotate(-6deg)'}, {transform: 'none'}], {duration: RISE, easing: E_RISE, fill: 'backwards'}); });
+    go(base.firstChild, [{opacity: 1, transform: 'translateY(24px) scale(1.04)'}, {opacity: 0, transform: 'none'}], {duration: RISE + 250, easing: E_SOFT, fill: 'both'});
+    go(lid.querySelector('.sheen'), [{transform: 'translateX(-38%)'}, {transform: 'translateX(38%)'}], {duration: 1200, delay: RISE - 650, easing: 'cubic-bezier(.4,0,.25,1)', fill: 'both'});
+    try { await rise.finished; } catch (e) { return; }
+    if (!fast) await Promise.race([photos, sleep(2500), skipP]);
+    if (dead) return;
+
+    // 3. The cover swings open on its spine while the spread glides to the centre.
+    //    Light falls off the front as it turns, the cover's shadow slides off the page,
+    //    and past 90 degrees the cover drops beneath the prints.
+    const t1 = HOLD, ANG = 178, half = 90 / ANG;
+    const open = {duration: OPEN, delay: t1, easing: E_OPEN, fill: 'both'};
+    go(lid.querySelector('.cover'), [{transform: 'rotateY(0deg)'}, {transform: `rotateY(-${ANG}deg)`}], open);
+    go(lid, [{zIndex: prints.length + 2}, {zIndex: prints.length + 2, offset: half}, {zIndex: 0, offset: half + .001}, {zIndex: 0}], open);
+    go(lid.querySelector('.front .shade'), [{opacity: 0}, {opacity: .42, offset: half}, {opacity: .42}], open);
+    go(lid.querySelector('.back .shade'), [{opacity: .5}, {opacity: .5, offset: half}, {opacity: 0}], open);
+    go(lid.querySelector('.bk-cast'), [{opacity: .9, transform: 'scaleX(1)'}, {opacity: 0, transform: 'scaleX(.35)', offset: half}, {opacity: 0, transform: 'scaleX(.35)'}], open);
+    [base, lid].forEach(b => go(b, [{transform: 'none'}, {transform: `translateX(${SHIFT}px)`}], {...open, fill: 'forwards'}));
+
+    // 4. The prints sit as a loose stack on the right-hand page, move with the book,
+    //    then deal out: the top print first, the bottom one slides out from under the
+    //    middle, which settles last. They grow to full size on the way.
+    const tDeal = t1 + OPEN + GAP;
+    const loose = [[0, 0, -1.3], [3, 2, .9], [-2, 3, -.5]];
+    prints.forEach((el, i) => {
+      const b = box[i], [ox, oy, rot] = loose[i % 3];
+      const dx = cx + ox * k - b.x, dy = cy + oy * k - b.y;
+      const wait = i ? (prints.length - i) * STEP : 0, total = tDeal + wait + DEAL - t1;
+      const stack = x => `translate(${x}px, ${dy}px) rotate(${rot}deg) scale(${sc})`;
+      el.style.zIndex = prints.length - i;
+      go(el, [{opacity: 0}, {opacity: 1}], {duration: 1, delay: t1, fill: 'both'});
+      go(el, [
+        {transform: stack(dx), easing: E_OPEN},
+        {transform: stack(dx + SHIFT), offset: OPEN / total},
+        {transform: stack(dx + SHIFT), offset: (tDeal + wait - t1) / total, easing: E_DEAL},
+        {transform: `translate(0px, 0px) rotate(${b.r}deg) scale(1)`}
+      ], {duration: total, delay: t1, fill: 'backwards'});
+    });
+
+    // 5. The empty book dissolves beneath them; the rings close and the corners return.
+    [base, lid].forEach(b => go(b, [{opacity: 1, transform: `translateX(${SHIFT}px)`}, {opacity: 0, transform: `translateX(${SHIFT}px) scale(.97)`}], {duration: 650, delay: tDeal + 220, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards'}));
+    const tEnd = tDeal + (prints.length - 1) * STEP + DEAL;
+    [...chain.querySelectorAll('.ring svg')].forEach((el, j) => go(el, [{opacity: 0, transform: 'scale(.55) rotate(-24deg)'}, {opacity: 1, transform: 'none'}], {duration: 600, delay: tEnd - 420 + j * 60, easing: E_SOFT, fill: 'backwards'}));
+    home.querySelectorAll('.corner').forEach((el, j) => go(el, [{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 800, delay: tEnd - 300 + j * 90, easing: E_SOFT, fill: 'backwards'}));
+    unwait(); // the animations hold everything hidden from here
+    try { await Promise.all(runs.map(a => a.finished)); } catch (e) { return; }
+    finish();
   }
 
   // Routing on the hash: #work, #about, #contact, or a project id
@@ -451,7 +546,7 @@ body.oxfoot .foot button:hover{color:var(--blush)}
     if (!lb.hidden) closeLb();
     window.scrollTo({top:0, behavior:'instant'});
     if (endIntro && v !== 'home') endIntro();
-    if (firstRoute) { firstRoute = false; if (v === 'home') requestAnimationFrame(intro); }
+    if (firstRoute) { firstRoute = false; if (v === 'home') requestAnimationFrame(intro); else unwait(); }
   }
   window.addEventListener('hashchange', route);
   route();
